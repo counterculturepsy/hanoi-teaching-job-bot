@@ -1,0 +1,41 @@
+# Search profile. Contains search criteria only: no contact details.
+# For your real profile, copy to profile.toml (git-ignored) or store its contents
+# in the PROFILE_TOML GitHub secret.
+
+[applicant]
+name = "Your Name"
+summary = "an international kindergarten homeroom and ESL teacher"
+
+[match]
+# A post must mention at least one of these to be considered a kindergarten role.
+role_any = ["kindergarten", "preschool", "pre-school", "early years", "nursery", "homeroom", "mầm non"]
+# A post must mention one of these places (leave empty to skip the check).
+location_any = ["hanoi", "ha noi", "vinhomes", "smart city", "tay mo", "nam tu liem", "cau giay"]
+# Posts containing these are dropped.
+exclude = ["part-time", "part time", "online only", "freelance", "tutor", "volunteer"]
+# Phrases that raise the score, with their weight.
+[match.boost]
+"full-time" = 15
+"full time" = 15
+"ib" = 8
+"pyp" = 10
+"international" = 5
+"esl" = 5
+"homeroom" = 8
+"vinhomes" = 8
+"smart city" = 8
+"work permit" = 5
+"visa" = 3
+
+[alerts]
+min_score = 55
+
+# Public RSS/Atom feeds to poll (https only). Add feeds from job boards or school career pages.
+[[feeds]]
+name = "example"
+url = "https://example.com/jobs.rss"
+enabled = false
+
+[email]
+# Sender domains of the Facebook notification emails the bot should read.
+sender_domains = ["facebookmail.com"]

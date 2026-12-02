@@ -1,0 +1,1 @@
+"""Hanoi teaching job bot."""
